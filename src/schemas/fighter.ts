@@ -197,6 +197,7 @@ export const fighterFormSchema = fighterFieldsSchema
   })
 
 export type FighterFormValues = z.infer<typeof fighterFormSchema>
+export type FighterFormInput = z.input<typeof fighterFormSchema>
 
 /** Lo que se envía al API: el formulario sin la casilla de reglamento. */
 export type NewFighter = Omit<FighterFormValues, 'acceptsRules'>
