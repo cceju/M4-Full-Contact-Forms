@@ -40,5 +40,9 @@
     "workerDirectory": [
       "public"
     ]
+  },
+  "description": "Inscripción de púgiles para una velada amateur de full contact: React Hook Form + Zod + TanStack Query.",
+  "engines": {
+    "node": ">=20.19"
   }
 }

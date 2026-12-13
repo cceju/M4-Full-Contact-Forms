@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Tests y entorno
+coverage
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
