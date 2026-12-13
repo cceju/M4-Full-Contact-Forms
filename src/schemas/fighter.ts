@@ -24,6 +24,10 @@ import { ageOn, daysSince } from '../lib/dates'
  * Los tipos de TypeScript salen de aquí con `z.infer`; no se escriben a mano.
  */
 
+// Mensajes por defecto de Zod en español para cualquier caso no cubierto
+// por un mensaje propio (p. ej. tipos inesperados en la respuesta del API).
+z.config(z.locales.es())
+
 export const MIN_AGE = 16
 export const ADULT_AGE = 18
 export const MAX_AGE = 45
@@ -68,7 +72,7 @@ export const fighterFieldsSchema = z.object({
   email: z.email({ error: 'Introduce un email válido (ej. nombre@dominio.com)' }),
   phone: phoneSchema,
   birthDate: isoDateSchema('Indica tu fecha de nacimiento'),
-  guardianConsent: z.boolean(),
+  guardianConsent: z.boolean({ error: 'La autorización debe ser sí o no' }),
   weightKg: z
     .number({ error: 'Indica tu peso en kg' })
     .min(MIN_WEIGHT_KG, `El peso mínimo para competir es ${MIN_WEIGHT_KG} kg`)
@@ -91,7 +95,7 @@ export const fighterFieldsSchema = z.object({
       .max(60, 'Máximo 60 caracteres')
       .regex(PERSON_NAME, 'Solo letras, espacios, apóstrofos y guiones'),
     phone: phoneSchema,
-  }),
+  }, { error: 'Falta el contacto de emergencia' }),
 })
 
 type FighterFields = z.infer<typeof fighterFieldsSchema>
